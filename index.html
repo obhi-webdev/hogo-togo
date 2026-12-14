@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOGO TOGO</title>
+<meta name="claude:search" content="An online store for a streetwear hoodie brand. Real product photos hang from a chrome rail and swing when you move across them; tap one to open it, pick a size and add it to a receipt-style bag that sends the order on WhatsApp. Also has a scroll-driven 3D deck of the back prints and a sideways lookbook. Black gradient look with rounded photo cards and a red oval logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* IDEA: a quiet gallery with a real rail; the hoodies themselves are the picture. Red oval logo is the one loud thing. */
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#ffffff08;--ink:#f2efea;--mute:#a19d97;--line:#ffffff1f;--card:#ffffff0d;--red:#e11b22;--r:24px;--grad:radial-gradient(1100px 620px at 50% -8%,#3a1214 0%,#1a0c0d 38%,#0000 70%),radial-gradient(900px 700px at 100% 60%,#1c1c22 0%,#0000 60%),linear-gradient(180deg,#151517 0%,#0b0b0c 45%,#050505 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--grad) fixed,#0b0b0c;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.lgL{display:none}
+.cv{border-radius:var(--r);box-shadow:0 30px 60px -28px #000,0 0 0 1px #ffffff14,inset 0 1px 0 #ffffff22}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:#0b0b0cb8;border-bottom:1px solid #ffffff0f;backdrop-filter:blur(10px)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+header nav{display:flex;gap:22px;font-size:14px;font-weight:500}
+@media(max-width:400px){header .wrap{padding:0 14px}.bagBtn{padding:8px 14px}}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--red)}
+.logo img{height:50px;width:auto}
+.bagBtn{justify-self:end;background:var(--ink);color:#111;border:0;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:600;min-height:44px}
+.bagBtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--red);color:#fff;margin-left:6px;font-size:12px}
+@media(max-width:640px){header nav a:not(:first-child){display:none}.logo img{height:40px}}
+</style>
+<header><div class="wrap">
+  <nav><a href="#shop">Shop</a><a href="#prints">Prints</a><a href="#lookbook">Lookbook</a></nav>
+  <a class="logo" href="#top" aria-label="HOGO TOGO home"><img class="lgL" src="img/logo-dark.png" alt="HOGO TOGO, Brand CO. Bangladesh"><img class="lgD" src="img/logo-light.png" alt="HOGO TOGO, Brand CO. Bangladesh"></a>
+  <button class="bagBtn" id="bagBtn">Bag<b id="bagN">0</b></button>
+</div></header>
+
+<style>
+#shop{padding:34px 0 0;position:relative}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.intro h1{font-size:clamp(34px,5vw,52px);max-width:14ch}
+.intro p{margin:0;color:var(--mute);max-width:34ch;font-size:15px}
+.stage{perspective:1400px;margin-top:34px;padding-bottom:30px}
+.rail{position:relative;max-width:1240px;margin:0 auto;padding:0 20px}
+.bar{height:12px;margin:0 -6px;border-radius:9px;background:linear-gradient(#fafafa,#b9b9b9 45%,#7d7d7d 55%,#d4d4d4);box-shadow:0 6px 10px #0002;position:relative;z-index:2}
+.bar::before,.bar::after{content:"";position:absolute;top:-4px;width:18px;height:20px;border-radius:5px;background:linear-gradient(90deg,#8a8a8a,#e6e6e6,#8a8a8a)}
+.bar::before{left:-4px}.bar::after{right:-4px}
+.row{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,2vw,28px);margin-top:-8px;transform-style:preserve-3d}
+.hang{flex:0 1 240px;transform-origin:50% 0;transform-style:preserve-3d;cursor:pointer;background:none;border:0;padding:0;text-align:center;opacity:0;transform:rotateY(80deg)}
+.hang.in{opacity:1;transition:opacity .5s}
+.hang svg{display:block;width:62%;margin:0 auto -2px;overflow:visible}
+.hang .ph{position:relative;border-radius:var(--r);overflow:hidden;background:#111;box-shadow:0 28px 50px -22px #000,0 0 0 1px #ffffff17;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .4s,opacity .4s}
+.hang img{width:100%;height:auto;display:block}
+.hang .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#ffffff2e,#0000 35%,#0000 70%,#0000004d);box-shadow:inset 0 1px 0 #ffffff40}
+.hang .tag{display:block;margin-top:14px;font-size:13px;line-height:1.3;opacity:0;transform:translateY(-6px);transition:.35s}
+.hang .tag b{display:block;font-weight:600;font-size:14px}
+.row:hover .hang:not(:hover) .ph,.row:focus-within .hang:not(:focus-visible) .ph{opacity:.5;filter:grayscale(.6)}
+.hang:hover .ph,.hang:focus-visible .ph{transform:translateZ(60px) scale(1.06)}
+.hang:hover .tag,.hang:focus-visible .tag{opacity:1;transform:none}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 0}
+@media(max-width:760px){.stage{margin-top:22px}.rail{--cw:min(62vw,280px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.bar,.row{width:calc(5*var(--cw) + 4*14px + 100vw - var(--cw))}.bar{margin:0}.row{gap:14px;justify-content:flex-start;padding:0 calc((100vw - var(--cw))/2)}.hang{flex:0 0 var(--cw);scroll-snap-align:center}.hang .tag{opacity:1;transform:none}.row:hover .hang:not(:hover) .ph{opacity:1;filter:none}.hang:hover .ph{transform:none}.intro h1{font-size:36px}.dsk{display:none}}
+@media(min-width:761px){.mob{display:none}}
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-family:Anton,sans-serif;font-size:20px;padding:10px 0;margin-top:30px}
+.ticker div{display:inline-block;animation:tk 30s linear infinite}
+.ticker span{margin:0 18px}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<section id="shop">
+  <div class="wrap intro" id="top">
+    <h1>Designed for those who write their own story</h1>
+    <p>Premium hoodies from HOGO TOGO, Bangladesh. <span class="dsk">Run your cursor along the rail, then tap a hoodie to see it up close.</span><span class="mob">Swipe along the rail and tap a hoodie to see it up close.</span></p>
+  </div>
+  <div class="stage"><div class="rail">
+    <div class="bar"></div>
+    <div class="row" id="row"></div>
+  </div>
+  <p class="hint">Prices shown are samples until you set yours.</p></div>
+  <div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+</section>
+
+<style>
+#prints{position:relative;overflow-x:clip}
+.deckWrap{height:calc(100vh + 5 * 70vh)}
+.deckSticky{position:sticky;top:72px;height:calc(100vh - 72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:40px;max-width:1240px;margin:0 auto;padding:0 20px}
+.deck{position:relative;height:min(72vh,620px);aspect-ratio:4/5;justify-self:center;perspective:1200px}
+.dc{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 100%;will-change:transform}
+.dc img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:var(--r);box-shadow:0 40px 70px -30px #000,0 0 0 1px #ffffff17}
+.dtext .n{font-family:Anton,sans-serif;color:var(--red);font-size:20px}
+.dtext h2{font-size:clamp(40px,6vw,76px);margin:6px 0 14px}
+.dtext p{color:var(--mute);max-width:36ch;margin:0 0 22px}
+.dtext .pr{font-size:22px;font-weight:700;margin-bottom:18px}
+.dots{display:flex;gap:8px;margin-top:28px}
+.dots i{width:28px;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.dots i.on{background:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:1.5px solid var(--ink);background:none;font-weight:600;font-size:15px;text-decoration:none}
+.btn.solid{background:var(--ink);color:#111}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.secHead{padding-top:90px}
+.secHead h2{font-size:clamp(34px,5vw,52px)}
+.secHead p{color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.deckWrap{height:calc(100vh + 5 * 45vh)}.deckSticky{overflow:hidden;grid-template-columns:1fr;align-content:center;gap:18px}.deck{height:44vh;max-width:84vw}.dtext{text-align:center}.dtext p{margin-inline:auto}.dots{justify-content:center}.dtext h2{font-size:40px;margin:2px 0 8px}.dtext p{display:none}}
+</style>
+<section id="prints">
+  <div class="wrap secHead"><h2>The prints</h2><p>Every back tells a story. Scroll to flip through them.</p></div>
+  <div class="deckWrap" id="deckWrap"><div class="deckSticky">
+    <div class="deck" id="deck"></div>
+    <div class="dtext"><div class="n" id="dn"></div><h2 id="dh"></h2><p id="dp"></p><div class="pr" id="dpr"></div><button class="btn solid" id="dview">View this hoodie</button><div class="dots" id="dots"></div></div>
+  </div></div>
+</section>
+
+<style>
+#lookbook{padding-bottom:40px}
+.lbHead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:20px}
+.strip{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(20px,calc(50vw - 230px)) 50px;perspective:1100px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.lb{flex:0 0 auto;max-width:86vw;scroll-snap-align:center;min-width:0}
+.lb figure{margin:0;transition:transform .15s linear;transform-style:preserve-3d}
+.lb img{height:min(68vh,600px);width:auto;max-width:86vw;object-fit:contain;border-radius:var(--r);display:block;box-shadow:0 36px 60px -28px #000,0 0 0 1px #ffffff17}
+@media(max-width:600px){.lb img{height:auto;width:78vw;max-width:none}}
+.lb figcaption{font-size:14px;margin-top:12px;color:var(--mute)}
+</style>
+<section id="lookbook">
+  <div class="wrap secHead lbHead"><div><h2>Lookbook</h2><p>Shot in the palms, winter morning light.</p></div><div class="arrows"><button id="lbP" aria-label="Previous">←</button><button id="lbN" aria-label="Next">→</button></div></div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<style>
+.how{padding:70px 0}
+.how h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps div{background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff14;border-radius:var(--r);padding:26px}
+.steps b{font-family:Anton,sans-serif;font-size:40px;color:var(--red);display:block;line-height:1}
+.steps h3{font-family:Inter,sans-serif;font-weight:700;font-size:18px;margin:12px 0 6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+footer{background:linear-gradient(180deg,#0000,#000 40%);border-top:1px solid #ffffff0f;color:#efede9;padding:60px 0 30px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+footer img{width:min(340px,80%)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:17px}
+footer li span{display:block;font-size:13px;color:#9c9a95}
+footer a{text-decoration:none}footer a:hover{color:var(--red)}
+.fine{grid-column:1/-1;border-top:1px solid #2c2c2c;padding-top:20px;font-size:13px;color:#9c9a95}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<section class="how"><div class="wrap">
+  <h2>Ordering is a WhatsApp message</h2>
+  <div class="steps">
+    <div><b>1</b><h3>Pick your hoodie</h3><p>Open any hoodie, choose your size, add it to the bag.</p></div>
+    <div><b>2</b><h3>Send the bag</h3><p>The bag turns into a ready-written order on WhatsApp. Add your name and address.</p></div>
+    <div><b>3</b><h3>We confirm</h3><p>The HOGO TOGO team replies to confirm stock, delivery and payment.</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <img src="img/logo-light.png" alt="HOGO TOGO, Brand CO. Bangladesh">
+  <ul>
+    <li><span>WhatsApp</span><a href="https://wa.me/8801312999608">01312 999608</a></li>
+    <li><span>Instagram</span><a href="https://instagram.com/hogotogo.official">@hogotogo.official</a></li>
+    <li><span>Facebook</span>HOGO TOGO</li>
+  </ul>
+  <div class="fine">© HOGO TOGO · Brand CO. Bangladesh</div>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:var(--grad),#0b0b0c;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:30px;padding:30px max(20px,4vw);opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.open{opacity:1;pointer-events:auto}
+.ovStage{position:relative;height:min(80vh,720px);display:grid;place-items:center;perspective:1200px}
+.ovImg{position:relative;z-index:1;height:100%;display:grid;place-items:center;transition:transform .2s ease-out}
+.ovImg img{max-height:100%;max-width:100%;width:auto;height:auto;border-radius:var(--r);box-shadow:0 50px 80px -30px #000,0 0 0 1px #ffffff1a}
+.ghost{position:absolute;z-index:0;top:20%;height:60%;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;opacity:.18;filter:grayscale(1)}
+.ghost img{width:100%;height:100%;object-fit:contain}
+.gL{left:0;transform:rotateY(40deg)}.gR{right:0;transform:rotateY(-40deg)}
+.nav2{position:absolute;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff30;background:#0b0b0c99;backdrop-filter:blur(8px);color:#fff;font-size:20px;z-index:2;translate:0 -50%}
+#ovP{left:2%}#ovN{right:2%}
+.ovX{position:absolute;top:18px;right:20px;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:22px;z-index:3}
+.ovInfo .n{font-family:Anton,sans-serif;color:var(--red);font-size:18px}
+.ovInfo h2{font-size:clamp(36px,4.5vw,60px);margin:6px 0 10px}
+.ovInfo p{color:var(--mute);max-width:40ch;margin:0 0 18px}
+.ovInfo .pr{font-size:24px;font-weight:700;margin-bottom:18px}
+.sizes{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.sizes button{width:56px;height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.sizes button.on{border-color:var(--ink);background:var(--ink);color:#111}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.msg{min-height:22px;font-size:14px;margin-top:12px;color:var(--red)}
+.msg button{background:none;border:0;padding:0 0 0 6px;text-decoration:underline;color:var(--ink);font-weight:600}
+@media(max-width:860px){.ov{grid-template-columns:minmax(0,1fr);align-content:start;overflow-y:auto;overflow-x:hidden;padding:72px 16px 30px;gap:18px}.ovX{top:14px;right:14px}.ovStage{height:auto;max-height:58vh}.ovImg{width:100%;height:auto}.ovImg img{max-height:58vh}#ovP{left:8px}#ovN{right:8px}.acts .btn{flex:1;justify-content:center;padding:0 12px;white-space:nowrap;font-size:14px}.ghost{display:none}.ovInfo h2{font-size:36px}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovH">
+  <button class="ovX" id="ovX" aria-label="Close">×</button>
+  <div class="ovStage" id="ovStage">
+    <div class="ghost gL" id="gL"></div><div class="ghost gR" id="gR"></div>
+    <button class="nav2" id="ovP" aria-label="Previous hoodie">←</button>
+    <div class="ovImg" id="ovImg"></div>
+    <button class="nav2" id="ovN" aria-label="Next hoodie">→</button>
+  </div>
+  <div class="ovInfo">
+    <div class="n" id="ovNum"></div><h2 id="ovH"></h2><p id="ovD"></p><div class="pr" id="ovPr"></div>
+    <div class="sizes" id="sizes"></div>
+    <div class="acts"><button class="btn solid" id="add">Add to bag</button><a class="btn red" id="wa1" href="#">Order on WhatsApp</a></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </div>
+</div>
+
+<style>
+.bag{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(420px,100%);background:linear-gradient(180deg,#1a1a1c,#0b0b0c);border-left:1px solid #ffffff14;padding:22px;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 40px #0003}
+.bag.open{transform:none}
+.bag .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.bag .top h3{font-size:28px}
+.bag .top button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:20px}
+.rcpt{background:#fbfaf7;color:#151515;padding:24px 20px 18px;border-radius:4px;box-shadow:0 10px 30px -14px #0006;font-size:14px;mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/16px 100% repeat-x}
+.rcpt img{width:150px;display:block;margin:0 auto 4px}
+.rcpt .c{text-align:center;color:#666;font-size:12px;margin-bottom:14px}
+.ln{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed #ccc}
+.ln img{width:44px;height:55px;object-fit:cover;border-radius:3px;margin:0}
+.ln small{color:#666}
+.q{display:flex;gap:6px;align-items:center;margin-top:4px}
+.q button{width:28px;height:28px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#151515}
+.tot{display:flex;justify-content:space-between;border-top:2px solid #151515;padding-top:12px;margin-top:6px;font-size:20px;font-weight:700}
+.bc{height:44px;margin:16px 0 8px;background:repeating-linear-gradient(90deg,#151515 0 2px,#0000 2px 4px,#151515 4px 7px,#0000 7px 9px,#151515 9px 10px,#0000 10px 13px)}
+.empty{text-align:center;color:#666;padding:20px 0}
+.bag .btn{width:100%;justify-content:center;margin-top:18px}
+.shade{position:fixed;inset:0;z-index:55;background:#0006;opacity:0;pointer-events:none;transition:.3s}
+.shade.open{opacity:1;pointer-events:auto}
+</style>
+<div class="shade" id="shade"></div>
+<aside class="bag" id="bag" aria-label="Your bag">
+  <div class="top"><h3>Your bag</h3><button id="bagX" aria-label="Close bag">×</button></div>
+  <div class="rcpt"><img src="img/logo-dark.png" alt=""><div class="c">Order slip</div><div id="lines"></div></div>
+  <a class="btn red" id="wa2" href="#">Send order on WhatsApp</a>
+</aside>
+
+<script>
+{
+const P=[
+ {id:'freedom',n:'Freedom',d:'Black hoodie with a graffiti “Freedom” tag and a streetwear collage across the back.',p:1550},
+ {id:'dontcry',n:"Artist Don't Cry",d:'Black hoodie with a stacked “Don’t Cry” type collage, statue and doves on the back.',p:1550},
+ {id:'breathe',n:'Breathe Nothingness',d:'Black hoodie with a red and yellow poster print of a hooded figure on the back.',p:1550},
+ {id:'classic',n:'Classic Black',d:'Clean black hoodie with HOGOTOGO spaced across the chest.',p:1350},
+ {id:'olive',n:'Classic Olive',d:'Olive hoodie with HOGOTOGO spaced across the chest in yellow.',p:1350}];
+const LB=[['freedom','Freedom, in the palm grove'],['dontcry',"Artist Don't Cry"],['classic','Classic Black'],['breathe','Breathe Nothingness'],['olive','Classic Olive, after dark']];
+const SZ=['M','L','XL','XXL'],WA='8801312999608';
+const $=s=>document.getElementById(s),tk=n=>'৳'+n.toLocaleString('en-IN'),img=id=>`img/${id}.jpg`;
+const hanger='<svg viewBox="0 0 120 56" aria-hidden="true"><path d="M60 30 V20 q0-6 6-8 q8-3 6-11 q-2-5-8-4" fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/><path d="M60 26 L6 52 h108 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" opacity=".85"/></svg>';
+
+$('row').innerHTML=P.map((p,i)=>`<button class="hang" data-i="${i}" aria-label="${p.n}, ${tk(p.p)}">${hanger}<div class="ph"><img src="${img(p.id)}" alt="${p.n} hoodie" draggable="false"></div><span class="tag"><b>${p.n}</b>${tk(p.p)}</span></button>`).join('');
+const words=['PREMIUM HOODIE','BRAND CO. BANGLADESH','ORDER ON WHATSAPP 01312 999608','WINTER DROP'];
+$('tk').innerHTML=Array(4).fill(words.map(w=>`<span>${w}</span><span>●</span>`).join('')).join('');
+
+/* rail physics */
+const H=[...document.querySelectorAll('.hang')].map((el,i)=>({el,a:0,v:0,ry:80,i,hov:false}));
+let raf=0,t0=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+H.forEach((h,i)=>setTimeout(()=>{h.el.classList.add('in');h.target=0;kick()},reduce?0:150+i*140));
+function step(){
+  let busy=false;const t=performance.now()-t0;
+  for(const h of H){
+    if(h.target===0){h.ry+=(0-h.ry)*.09;if(Math.abs(h.ry)<.05)h.ry=0;else busy=true}
+    h.v+=-0.018*h.a;h.v*=.955;h.a+=h.v;if(Math.abs(h.a)>.02||Math.abs(h.v)>.01)busy=true;else{h.a=0;h.v=0}
+    h.el.style.transform=`rotateZ(${h.a.toFixed(2)}deg) rotateY(${h.ry.toFixed(1)}deg)`;
+  }
+  raf=busy?requestAnimationFrame(step):0;
+}
+function kick(){if(!raf)raf=requestAnimationFrame(step)}
+let lx=null;
+$('row').addEventListener('pointermove',e=>{
+  const h=H.find(h=>h.el.contains(e.target));
+  if(lx!==null&&h&&!reduce){h.v+=Math.max(-1.2,Math.min(1.2,(e.clientX-lx)*.05));h.a=Math.max(-18,Math.min(18,h.a));kick()}
+  lx=e.clientX;
+});
+$('row').addEventListener('pointerleave',()=>lx=null);
+$('row').addEventListener('click',e=>{const h=e.target.closest('.hang');if(h)openP(+h.dataset.i)});
+/* deck */
+$('deck').innerHTML=P.map((p,i)=>`<div class="dc" style="z-index:${9-i}"><img src="${img(p.id)}" alt="${p.n}"></div>`).join('');
+$('dots').innerHTML=P.map(()=>'<i></i>').join('');
+const DC=[...document.querySelectorAll('.dc')],DT=[...document.querySelectorAll('#dots i')];let cur=-1;
+function deck(){
+  const w=$('deckWrap'),r=w.getBoundingClientRect(),span=w.offsetHeight-innerHeight;
+  const p=Math.max(0,Math.min(1,-r.top/span))*(P.length-1);
+  DC.forEach((c,i)=>{const d=i-p;
+    c.style.transform=d<0?`translateY(${d*115}%) rotateX(${(-d*40).toFixed(1)}deg) rotateZ(${(d*6).toFixed(1)}deg)`:`translate3d(${d*14}px,${-d*14}px,${-d*70}px) rotateZ(${d*2.5}deg)`;
+    c.style.opacity=d<-1?0:d>3?0:1;});
+  const k=Math.round(p);if(k!==cur){cur=k;const q=P[k];$('dn').textContent=`${String(k+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}`;$('dh').textContent=q.n;$('dp').textContent=q.d;$('dpr').textContent=tk(q.p);DT.forEach((t,j)=>t.classList.toggle('on',j===k))}
+}
+$('dview').onclick=()=>openP(cur);
+
+/* lookbook coverflow */
+$('strip').innerHTML=LB.map(([f,c])=>`<div class="lb"><figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure></div>`).join('');
+const LBs=[...document.querySelectorAll('.lb')];
+function flow(){const s=$('strip'),mid=s.getBoundingClientRect().left+s.clientWidth/2;
+  LBs.forEach(l=>{const r=l.getBoundingClientRect(),c=Math.max(-1.5,Math.min(1.5,(r.left+r.width/2-mid)/r.width));
+    l.firstChild.style.transform=`rotateY(${(-c*28).toFixed(1)}deg) scale(${(1-Math.abs(c)*.12).toFixed(3)})`;l.style.opacity=1-Math.min(.5,Math.abs(c)*.35)})}
+$('strip').addEventListener('scroll',()=>requestAnimationFrame(flow),{passive:true});
+const lbGo=d=>{const s=$('strip'),w=LBs[0].offsetWidth+24;s.scrollBy({left:d*w,behavior:'smooth'})};
+$('lbP').onclick=()=>lbGo(-1);$('lbN').onclick=()=>lbGo(1);
+$('strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1)});
+$('strip').tabIndex=0;
+addEventListener('scroll',()=>requestAnimationFrame(deck),{passive:true});
+addEventListener('resize',()=>{deck();flow()});
+deck();flow();
+
+/* product overlay */
+let oi=0,sz='L';
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+function openP(i){oi=(i+P.length)%P.length;const p=P[oi];
+  $('ovImg').innerHTML=`<img src="${img(p.id)}" alt="${p.n} hoodie">`;
+  $('gL').innerHTML=`<img src="${img(P[(oi+P.length-1)%P.length].id)}" alt="">`;$('gR').innerHTML=`<img src="${img(P[(oi+1)%P.length].id)}" alt="">`;
+  $('ovNum').textContent=`${String(oi+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}`;$('ovH').textContent=p.n;$('ovD').textContent=p.d;$('ovPr').textContent=tk(p.p);
+  $('sizes').innerHTML=SZ.map(s=>`<button class="${s===sz?'on':''}" data-s="${s}" aria-pressed="${s===sz}">${s}</button>`).join('');
+  $('wa1').href=waLink(`Hi HOGO TOGO, I want to order:\n${p.n} hoodie, size ${sz}, ${tk(p.p)}`);
+  $('msg').textContent='';$('ov').classList.add('open');document.body.style.overflow='hidden';$('ovX').focus();}
+function closeP(){$('ov').classList.remove('open');document.body.style.overflow=''}
+$('ovX').onclick=closeP;$('ovP').onclick=()=>openP(oi-1);$('ovN').onclick=()=>openP(oi+1);
+$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sz=b.dataset.s;openP(oi)});
+$('ovStage').addEventListener('pointermove',e=>{if(reduce)return;const r=$('ovImg').getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('ovImg').style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`});
+$('ovStage').addEventListener('pointerleave',()=>$('ovImg').style.transform='');
+addEventListener('keydown',e=>{if($('ov').classList.contains('open')){if(e.key==='Escape')closeP();if(e.key==='ArrowRight')openP(oi+1);if(e.key==='ArrowLeft')openP(oi-1)}else if(e.key==='Escape')closeBag()});
+
+/* bag */
+let bag=[];try{bag=JSON.parse(localStorage.getItem('hgtg-bag'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('hgtg-bag',JSON.stringify(bag))}catch(e){}};
+function renderBag(){
+  const n=bag.reduce((a,b)=>a+b.q,0),tot=bag.reduce((a,b)=>a+b.q*P.find(p=>p.id===b.id).p,0);$('bagN').textContent=n;
+  $('lines').innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(p=>p.id===b.id);return `<div class="ln"><img src="${img(p.id)}" alt=""><div><b>${p.n}</b><br><small>Size ${b.s} · ${tk(p.p)}</small><div class="q"><button data-i="${i}" data-d="-1" aria-label="One less">−</button>${b.q}<button data-i="${i}" data-d="1" aria-label="One more">+</button></div></div><b>${tk(p.p*b.q)}</b></div>`}).join('')+`<div class="tot"><span>Total</span><span>${tk(tot)}</span></div><div class="bc"></div><div class="c">Delivery charge confirmed on WhatsApp</div>`:'<div class="empty">Your bag is empty.<br>Pick a hoodie off the rail.</div>';
+  const txt='Hi HOGO TOGO, I want to order:\n'+bag.map(b=>{const p=P.find(p=>p.id===b.id);return `• ${p.n} hoodie, size ${b.s} × ${b.q} = ${tk(p.p*b.q)}`}).join('\n')+`\nTotal: ${tk(tot)}\n\nName:\nAddress:\nPhone:`;
+  $('wa2').href=waLink(txt);$('wa2').style.display=bag.length?'':'none';
+}
+$('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=bag[b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)bag.splice(b.dataset.i,1);save();renderBag()});
+$('add').onclick=()=>{const p=P[oi],f=bag.find(b=>b.id===p.id&&b.s===sz);f?f.q++:bag.push({id:p.id,s:sz,q:1});save();renderBag();$('msg').innerHTML=`Added ${p.n}, size ${sz}. <button id="seeBag">View bag</button>`;$('seeBag').onclick=openBag};
+const openBag=()=>{closeP();$('bag').classList.add('open');$('shade').classList.add('open')},closeBag=()=>{$('bag').classList.remove('open');$('shade').classList.remove('open')};
+$('bagBtn').onclick=openBag;$('bagX').onclick=closeBag;$('shade').onclick=closeBag;
+renderBag();
+}
+</script>
+</body>
+</html>
