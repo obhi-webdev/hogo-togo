@@ -162,7 +162,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
 </div></section>
 <footer><div class="wrap">
   <img src="img/logo-light.png" alt="HOGO TOGO, Brand CO. Bangladesh">
-  <ul>
+  <ul id="contact">
     <li><span>WhatsApp</span><a href="https://wa.me/8801312999608">01312 999608</a></li>
     <li><span>Instagram</span><a href="https://instagram.com/hogotogo.official">@hogotogo.official</a></li>
     <li><span>Facebook</span>HOGO TOGO</li>
@@ -239,20 +239,28 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
 </aside>
 
 <script>
-{
-const P=[
+function main(D){
+const DEF=[
  {id:'freedom',n:'Freedom',d:'Black hoodie with a graffiti “Freedom” tag and a streetwear collage across the back.',p:999},
  {id:'dontcry',n:"Artist Don't Cry",d:'Black hoodie with a stacked “Don’t Cry” type collage, statue and doves on the back.',p:999},
  {id:'breathe',n:'Breathe Nothingness',d:'Black hoodie with a red and yellow poster print of a hooded figure on the back.',p:999},
  {id:'classic',n:'Classic Black',d:'Clean black hoodie with HOGOTOGO spaced across the chest.',p:999},
  {id:'olive',n:'Classic Olive',d:'Olive hoodie with HOGOTOGO spaced across the chest in yellow.',p:999}];
-const LB=[['freedom','Freedom, in the palm grove'],['dontcry',"Artist Don't Cry"],['classic','Classic Black'],['breathe','Breathe Nothingness'],['olive','Classic Olive, after dark']];
-const SZ=['M','L','XL','XXL'],WA='8801312999608';
-const $=s=>document.getElementById(s),tk=n=>'৳'+n.toLocaleString('en-IN'),img=id=>`img/${id}.jpg`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=(D&&Array.isArray(D.products)&&D.products.length?D.products.map(x=>({id:String(x.id),n:esc(x.name),d:esc(x.desc),p:Math.max(0,+x.price||0),img:esc(x.img)})):DEF.map(x=>({...x,img:`img/${x.id}.jpg`})));
+const ST=Object.assign({whatsapp:'01312999608',instagram:'hogotogo.official',facebook:'',email:''},D&&D.settings||{});
+const LB=P.map(p=>[p.img,p.n]);
+const SZ=['M','L','XL','XXL'],WA='88'+String(ST.whatsapp).replace(/\D/g,'').replace(/^88/,'');
+const $=s=>document.getElementById(s),tk=n=>'৳'+n.toLocaleString('en-IN');
+{const w=String(ST.whatsapp).replace(/\D/g,'').replace(/^88/,''),ig=String(ST.instagram||'').replace(/^@/,'').trim(),fb=String(ST.facebook||'').trim(),em=String(ST.email||'').trim();
+ $('contact').innerHTML=[w&&`<li><span>WhatsApp</span><a href="https://wa.me/88${esc(w)}">${esc(w.replace(/^(\d{5})(\d+)/,'$1 $2'))}</a></li>`,
+  em&&`<li><span>Email</span><a href="mailto:${esc(em)}">${esc(em)}</a></li>`,
+  fb&&`<li><span>Facebook</span><a href="${/^https?:\/\//.test(fb)?esc(fb):'https://'+esc(fb)}">${esc(fb.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></li>`,
+  ig&&`<li><span>Instagram</span><a href="https://instagram.com/${esc(ig)}">@${esc(ig)}</a></li>`].filter(Boolean).join('');}
 const hanger='<svg viewBox="0 0 120 56" aria-hidden="true"><path d="M60 30 V20 q0-6 6-8 q8-3 6-11 q-2-5-8-4" fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/><path d="M60 26 L6 52 h108 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" opacity=".85"/></svg>';
 
-$('row').innerHTML=P.map((p,i)=>`<button class="hang" data-i="${i}" aria-label="${p.n}, ${tk(p.p)}">${hanger}<div class="ph"><img src="${img(p.id)}" alt="${p.n} hoodie" draggable="false"></div><span class="tag"><b>${p.n}</b>${tk(p.p)}</span></button>`).join('');
-const words=['PREMIUM HOODIE','BRAND CO. BANGLADESH','ORDER ON WHATSAPP 01312 999608','WINTER DROP'];
+$('row').innerHTML=P.map((p,i)=>`<button class="hang" data-i="${i}" aria-label="${p.n}, ${tk(p.p)}">${hanger}<div class="ph"><img src="${p.img}" alt="${p.n} hoodie" draggable="false"></div><span class="tag"><b>${p.n}</b>${tk(p.p)}</span></button>`).join('');
+const words=['PREMIUM HOODIE','BRAND CO. BANGLADESH','ORDER ON WHATSAPP '+esc(String(ST.whatsapp).replace(/\D/g,'').replace(/^88/,'').replace(/^(\d{5})(\d+)/,'$1 $2')),'WINTER DROP'];
 $('tk').innerHTML=Array(4).fill(words.map(w=>`<span>${w}</span><span>●</span>`).join('')).join('');
 
 /* rail physics */
@@ -279,7 +287,7 @@ $('row').addEventListener('pointermove',e=>{
 $('row').addEventListener('pointerleave',()=>lx=null);
 $('row').addEventListener('click',e=>{const h=e.target.closest('.hang');if(h)openP(+h.dataset.i)});
 /* deck */
-$('deck').innerHTML=P.map((p,i)=>`<div class="dc" style="z-index:${9-i}"><img src="${img(p.id)}" alt="${p.n}"></div>`).join('');
+$('deck').innerHTML=P.map((p,i)=>`<div class="dc" style="z-index:${9-i}"><img src="${p.img}" alt="${p.n}"></div>`).join('');
 $('dots').innerHTML=P.map(()=>'<i></i>').join('');
 const DC=[...document.querySelectorAll('.dc')],DT=[...document.querySelectorAll('#dots i')];let cur=-1;
 function deck(){
@@ -293,7 +301,7 @@ function deck(){
 $('dview').onclick=()=>openP(cur);
 
 /* lookbook coverflow */
-$('strip').innerHTML=LB.map(([f,c])=>`<div class="lb"><figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure></div>`).join('');
+$('strip').innerHTML=LB.map(([f,c])=>`<div class="lb"><figure><img src="${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure></div>`).join('');
 const LBs=[...document.querySelectorAll('.lb')];
 function flow(){const s=$('strip'),mid=s.getBoundingClientRect().left+s.clientWidth/2;
   LBs.forEach(l=>{const r=l.getBoundingClientRect(),c=Math.max(-1.5,Math.min(1.5,(r.left+r.width/2-mid)/r.width));
@@ -311,8 +319,8 @@ deck();flow();
 let oi=0,sz='L';
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 function openP(i){oi=(i+P.length)%P.length;const p=P[oi];
-  $('ovImg').innerHTML=`<img src="${img(p.id)}" alt="${p.n} hoodie">`;
-  $('gL').innerHTML=`<img src="${img(P[(oi+P.length-1)%P.length].id)}" alt="">`;$('gR').innerHTML=`<img src="${img(P[(oi+1)%P.length].id)}" alt="">`;
+  $('ovImg').innerHTML=`<img src="${p.img}" alt="${p.n} hoodie">`;
+  $('gL').innerHTML=`<img src="${P[(oi+P.length-1)%P.length].img}" alt="">`;$('gR').innerHTML=`<img src="${P[(oi+1)%P.length].img}" alt="">`;
   $('ovNum').textContent=`${String(oi+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}`;$('ovH').textContent=p.n;$('ovD').textContent=p.d;$('ovPr').textContent=tk(p.p);
   $('sizes').innerHTML=SZ.map(s=>`<button class="${s===sz?'on':''}" data-s="${s}" aria-pressed="${s===sz}">${s}</button>`).join('');
   $('wa1').href=waLink(`Hi HOGO TOGO, I want to order:\n${p.n} hoodie, size ${sz}, ${tk(p.p)}`);
@@ -326,10 +334,11 @@ addEventListener('keydown',e=>{if($('ov').classList.contains('open')){if(e.key==
 
 /* bag */
 let bag=[];try{bag=JSON.parse(localStorage.getItem('hgtg-bag'))||[]}catch(e){}
+bag=Array.isArray(bag)?bag.filter(b=>P.some(p=>p.id===b.id)):[];
 const save=()=>{try{localStorage.setItem('hgtg-bag',JSON.stringify(bag))}catch(e){}};
 function renderBag(){
   const n=bag.reduce((a,b)=>a+b.q,0),tot=bag.reduce((a,b)=>a+b.q*P.find(p=>p.id===b.id).p,0);$('bagN').textContent=n;
-  $('lines').innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(p=>p.id===b.id);return `<div class="ln"><img src="${img(p.id)}" alt=""><div><b>${p.n}</b><br><small>Size ${b.s} · ${tk(p.p)}</small><div class="q"><button data-i="${i}" data-d="-1" aria-label="One less">−</button>${b.q}<button data-i="${i}" data-d="1" aria-label="One more">+</button></div></div><b>${tk(p.p*b.q)}</b></div>`}).join('')+`<div class="tot"><span>Total</span><span>${tk(tot)}</span></div><div class="bc"></div><div class="c">Delivery charge confirmed on WhatsApp</div>`:'<div class="empty">Your bag is empty.<br>Pick a hoodie off the rail.</div>';
+  $('lines').innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(p=>p.id===b.id);return `<div class="ln"><img src="${p.img}" alt=""><div><b>${p.n}</b><br><small>Size ${b.s} · ${tk(p.p)}</small><div class="q"><button data-i="${i}" data-d="-1" aria-label="One less">−</button>${b.q}<button data-i="${i}" data-d="1" aria-label="One more">+</button></div></div><b>${tk(p.p*b.q)}</b></div>`}).join('')+`<div class="tot"><span>Total</span><span>${tk(tot)}</span></div><div class="bc"></div><div class="c">Delivery charge confirmed on WhatsApp</div>`:'<div class="empty">Your bag is empty.<br>Pick a hoodie off the rail.</div>';
   const txt='Hi HOGO TOGO, I want to order:\n'+bag.map(b=>{const p=P.find(p=>p.id===b.id);return `• ${p.n} hoodie, size ${b.s} × ${b.q} = ${tk(p.p*b.q)}`}).join('\n')+`\nTotal: ${tk(tot)}\n\nName:\nAddress:\nPhone:`;
   $('wa2').href=waLink(txt);$('wa2').style.display=bag.length?'':'none';
 }
@@ -339,6 +348,9 @@ const openBag=()=>{closeP();$('bag').classList.add('open');$('shade').classList.
 $('bagBtn').onclick=openBag;$('bagX').onclick=closeBag;$('shade').onclick=closeBag;
 renderBag();
 }
+(function(){let done=false;const go=d=>{if(done)return;done=true;try{main(d)}catch(e){console.error(e);if(d)main(null)}};
+const t=setTimeout(()=>go(null),3500);
+fetch('/api/data',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{clearTimeout(t);go(d&&d.products?d:null)}).catch(()=>{clearTimeout(t);go(null)});})();
 </script>
 </body>
 </html>
